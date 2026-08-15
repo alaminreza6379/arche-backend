@@ -13,6 +13,10 @@ java {
     }
 }
 
+repositories {
+    mavenCentral()
+}
+
 configurations {
     compileOnly {
         extendsFrom(configurations.annotationProcessor.get())
@@ -51,3 +55,4 @@ dependencies {
 tasks.withType<Test> {
     useJUnitPlatform()
 }
+```[cite: 1]
