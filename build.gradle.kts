@@ -55,4 +55,3 @@ dependencies {
 tasks.withType<Test> {
     useJUnitPlatform()
 }
-```[cite: 1]
