@@ -1,0 +1,47 @@
+services:
+  # The Backend Web Service
+  - type: web
+    name: arche-backend
+    runtime: docker
+    repo: https://github.com/alaminreza6379/arche-backend.git
+    rootDir: backend
+    plan: free
+    region: singapore # You can change this to your preferred region
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: ARCHE_DB_URL
+        fromDatabase:
+          name: arche-db
+          property: connectionString
+      - key: ARCHE_DB_USERNAME
+        fromDatabase:
+          name: arche-db
+          property: user
+      - key: ARCHE_DB_PASSWORD
+        fromDatabase:
+          name: arche-db
+          property: password
+      - key: SPRING_DATA_REDIS_HOST
+        fromService:
+          type: redis
+          name: arche-redis
+          property: host
+      - key: SPRING_DATA_REDIS_PORT
+        fromService:
+          type: redis
+          name: arche-redis
+          property: port
+      - key: ARCHE_GEMINI_API_KEY
+        sync: false # Set this manually in Render Dashboard -> Environment
+      - key: JWT_SECRET
+        generateValue: true
+
+databases:
+  - name: arche-db
+    plan: free
+
+redis:
+  - name: arche-redis
+    plan: free
+    ipAllowList: []
