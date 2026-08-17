@@ -6,7 +6,7 @@ services:
     repo: https://github.com/alaminreza6379/arche-backend.git
     rootDir: backend
     plan: free
-    region: singapore # You can change this to your preferred region
+    region: singapore
     envVars:
       - key: SPRING_PROFILES_ACTIVE
         value: prod
@@ -33,15 +33,16 @@ services:
           name: arche-redis
           property: port
       - key: ARCHE_GEMINI_API_KEY
-        sync: false # Set this manually in Render Dashboard -> Environment
+        sync: false
       - key: JWT_SECRET
         generateValue: true
+
+  # Redis Service
+  - type: redis
+    name: arche-redis
+    plan: free
+    ipAllowList: []
 
 databases:
   - name: arche-db
     plan: free
-
-redis:
-  - name: arche-redis
-    plan: free
-    ipAllowList: []
