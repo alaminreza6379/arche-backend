@@ -4,6 +4,7 @@ import com.arche.dto.AuthResponse;
 import com.arche.dto.LoginRequest;
 import com.arche.dto.RegisterRequest;
 import com.arche.dto.TokenRefreshRequest;
+import com.arche.common.exception.custom.EmailAlreadyExistsException;
 import com.arche.entity.Role;
 import com.arche.entity.User;
 import com.arche.repository.UserRepository;
@@ -13,6 +14,7 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -23,9 +25,10 @@ public class AuthService {
     private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
 
+    @Transactional
     public AuthResponse register(RegisterRequest request) {
         if (userRepository.existsByEmail(request.getEmail())) {
-            throw new RuntimeException("Email already exists");
+            throw new EmailAlreadyExistsException("Email already exists");
         }
 
         var user = User.builder()
@@ -42,8 +45,10 @@ public class AuthService {
         var refreshToken = jwtService.generateRefreshToken(user);
 
         return AuthResponse.builder()
-                .accessToken(accessToken)
+                .token(accessToken)
                 .refreshToken(refreshToken)
+                .userId(user.getId().toString())
+                .email(user.getEmail())
                 .build();
     }
 
@@ -62,8 +67,10 @@ public class AuthService {
         var refreshToken = jwtService.generateRefreshToken(user);
 
         return AuthResponse.builder()
-                .accessToken(accessToken)
+                .token(accessToken)
                 .refreshToken(refreshToken)
+                .userId(user.getId().toString())
+                .email(user.getEmail())
                 .build();
     }
 
@@ -76,8 +83,10 @@ public class AuthService {
             if (jwtService.isTokenValid(request.getRefreshToken(), user)) {
                 var accessToken = jwtService.generateToken(user);
                 return AuthResponse.builder()
-                        .accessToken(accessToken)
+                        .token(accessToken)
                         .refreshToken(request.getRefreshToken())
+                        .userId(user.getId().toString())
+                        .email(user.getEmail())
                         .build();
             }
         }
