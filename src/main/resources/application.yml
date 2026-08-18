@@ -1,8 +1,6 @@
 spring:
   application:
     name: arche-backend
-  profiles:
-    active: dev
   datasource:
     url: ${ARCHE_DB_URL}
     username: ${ARCHE_DB_USERNAME}
@@ -51,11 +49,11 @@ springdoc:
 application:
   security:
     jwt:
-      secret-key: ${JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+      secret-key: ${JWT_SECRET}
       expiration: 86400000 # a day
       refresh-token:
         expiration: 604800000 # 7 days
 
 arche:
   ai:
-    gemini-api-key: ${ARCHE_GEMINI_API_KEY:AQ.Ab8RN6Lzha8gyqkRdJFhxzQEp7jKVJ3niz4H7PwziWm4_PEVbg}
+    gemini-api-key: ${ARCHE_GEMINI_API_KEY}
