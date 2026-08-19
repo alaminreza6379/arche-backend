@@ -4,7 +4,6 @@ services:
     name: arche-backend
     runtime: docker
     repo: https://github.com/alaminreza6379/arche-backend.git
-    rootDir: backend
     plan: free
     region: singapore
     envVars:
